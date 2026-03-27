@@ -1,0 +1,193 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-lato);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --shadow-glow: 0 20px 60px rgba(40, 90, 72, 0.18);
+}
+
+:root {
+  --background: #fffdf1;
+  --foreground: #173128;
+  --primary: #285a48;
+  --secondary: #fffdf1;
+  --card: rgba(255, 255, 255, 0.82);
+  --card-foreground: #173128;
+  --muted: #eff3ea;
+  --muted-foreground: #567468;
+  --border: rgba(40, 90, 72, 0.14);
+  --accent: #dfe9c8;
+}
+
+.dark {
+  --background: #08110e;
+  --foreground: #f7f6eb;
+  --primary: #8bc5ab;
+  --secondary: #0b1612;
+  --card: rgba(15, 28, 23, 0.8);
+  --card-foreground: #f7f6eb;
+  --muted: #10201a;
+  --muted-foreground: #a7b8b0;
+  --border: rgba(139, 197, 171, 0.18);
+  --accent: #1b342a;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(circle at top left, rgba(40, 90, 72, 0.14), transparent 28%),
+    radial-gradient(circle at top right, rgba(223, 233, 200, 0.65), transparent 24%),
+    linear-gradient(180deg, rgba(255, 253, 241, 0.94), rgba(255, 253, 241, 1));
+  background-size: 140% 140%;
+  animation: pageGlow 16s ease-in-out infinite;
+  color: var(--foreground);
+  overflow-x: clip;
+}
+
+.dark body {
+  background:
+    radial-gradient(circle at top left, rgba(139, 197, 171, 0.1), transparent 22%),
+    radial-gradient(circle at top right, rgba(40, 90, 72, 0.24), transparent 28%),
+    linear-gradient(180deg, rgba(8, 17, 14, 1), rgba(8, 17, 14, 0.98));
+  background-size: 140% 140%;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: auto;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 999px;
+  filter: blur(70px);
+  opacity: 0.5;
+}
+
+body::before {
+  top: 8%;
+  left: -6rem;
+  width: 20rem;
+  height: 20rem;
+  background: rgba(40, 90, 72, 0.18);
+  animation: floatOrb 14s ease-in-out infinite;
+}
+
+body::after {
+  right: -5rem;
+  bottom: 8%;
+  width: 18rem;
+  height: 18rem;
+  background: rgba(223, 233, 200, 0.7);
+  animation: floatOrb 18s ease-in-out infinite reverse;
+}
+
+::selection {
+  background: rgba(40, 90, 72, 0.2);
+}
+
+section {
+  animation: sectionRise 0.9s ease both;
+}
+
+.glass-card {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 280ms ease,
+    box-shadow 280ms ease,
+    border-color 280ms ease;
+}
+
+.glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 35%,
+    transparent 60%
+  );
+  transform: translateX(-120%);
+  transition: transform 700ms ease;
+  pointer-events: none;
+}
+
+.glass-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  box-shadow: 0 28px 70px rgba(40, 90, 72, 0.18);
+}
+
+.glass-card:hover::before {
+  transform: translateX(120%);
+}
+
+.dark .glass-card::before {
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.1) 35%,
+    transparent 60%
+  );
+}
+
+@keyframes pageGlow {
+  0%,
+  100% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+}
+
+@keyframes floatOrb {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3rem, -2rem, 0) scale(1.08);
+  }
+}
+
+@keyframes sectionRise {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility container-shell {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+@utility glass-card {
+  @apply rounded-3xl border bg-[var(--card)] text-[var(--card-foreground)] backdrop-blur-xl;
+  box-shadow: var(--shadow-glow);
+}
+
+@utility section-padding {
+  @apply py-20 sm:py-24 lg:py-28;
+}
